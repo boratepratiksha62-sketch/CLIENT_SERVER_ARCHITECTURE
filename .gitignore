@@ -5,3 +5,7 @@ dist-ssr/
 .env.*
 !.env.example
 *.local
+**/bin/
+**/obj/
+**/.vs/
+**/hits.dat
