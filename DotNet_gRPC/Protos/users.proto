@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+option csharp_namespace = "DemoApp.Grpc"; // puts all auto-generated C# classes into namespace DemoApp.Grpc
+
+package users;  // Protobuf package name
+
+service UserGrpc {
+  rpc GetAll (Empty) returns (UserListReply);
+  rpc Create (CreateUserRequest) returns (UserReply);
+  rpc Update (UpdateUserRequest) returns (UserReply);
+  rpc Delete (UserIdRequest) returns (UserReply);
+}
+
+message Empty {}  // an empty message (used by GetAll since it needs no input)
+
+message UserIdRequest {
+  int32 userid = 1;
+}
+
+message UserMessage {
+  int32 id = 1;
+  string name = 2;
+  int32 age = 3;
+  string place = 4;
+  repeated string technologies = 5;
+  string info_json = 6;
+}
+
+message UserListReply {
+  repeated UserMessage database = 1;
+}
+
+message CreateUserRequest {
+  string name = 1;
+  int32 age = 2;
+  string place = 3;
+  repeated string technologies = 4;
+  string info_json = 5;
+}
+
+message UpdateUserRequest {
+  int32 userid = 1;
+  optional string name = 2;
+  optional int32 age = 3;
+  optional string place = 4;
+  repeated string technologies = 5;
+  optional string info_json = 6;
+}
+
+message UserReply {
+  string message = 1;
+  UserMessage user = 2;
+}
